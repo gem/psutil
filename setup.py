@@ -143,16 +143,17 @@ def get_version():
         for line in f:
             if line.startswith('__version__'):
                 ret = ast.literal_eval(line.strip().split(' = ')[1])
-                assert ret.count('.') == 2, ret
-                for num in ret.split('.'):
-                    assert num.isdigit(), ret
+                ret_check = ret.split("+")[0]
+                assert ret_check.count('.') == 2, ret
+                for num in ret_check.split('.'):
+                    assert num.isdigit(), ret_check
                 return ret
         msg = "couldn't find version string"
         raise ValueError(msg)
 
 
 VERSION = get_version()
-macros.append(('PSUTIL_VERSION', int(VERSION.replace('.', ''))))
+macros.append(('PSUTIL_VERSION', int(VERSION.split('+')[0].replace('.', ''))))
 
 # Py_LIMITED_API lets us create a single wheel which works with multiple
 # python versions, including unreleased ones.
