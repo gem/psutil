@@ -204,7 +204,7 @@ AF_LINK = _psplatform.AF_LINK
 
 __author__ = "Giampaolo Rodola'"
 __version__ = "7.2.2+gem261118"
-version_info = tuple(int(num) for num in __version__.split('.'))
+version_info = tuple(int(num) for num in __version__.split('+')[0].split('.'))
 
 _timer = getattr(time, 'monotonic', time.time)
 _TOTAL_PHYMEM = None
@@ -217,7 +217,7 @@ _SENTINEL = object()
 # was compiled for a different version of psutil.
 # We want to prevent that by failing sooner rather than later.
 # See: https://github.com/giampaolo/psutil/issues/564
-if int(__version__.replace('.', '')) != getattr(
+if int(__version__.split('+')[0].replace('.', '')) != getattr(
     _psplatform.cext, 'version', None
 ):
     msg = f"version conflict: {_psplatform.cext.__file__!r} C extension "
